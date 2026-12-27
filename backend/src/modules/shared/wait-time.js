@@ -194,9 +194,27 @@ function evaluateWaitDelay(options = {}) {
   };
 }
 
+function isInLine(entry) {
+  if (!entry || ['DONE', 'CANCELLED', 'NO_SHOW'].includes(entry.status)) return false;
+  const task = entry.task;
+  if (!task) return true;
+  if (task.readinessStatus === 'RESULT_PENDING' || task.status === 'WAITING_RESULT') return false;
+  return true;
+}
+
+function compareCallOrder(a, b) {
+  const tierA = getPriorityTier(a);
+  const tierB = getPriorityTier(b);
+  if (tierA !== tierB) return tierA - tierB;
+  return (a.enqueuedAt ? new Date(a.enqueuedAt).getTime() : 0) - (b.enqueuedAt ? new Date(b.enqueuedAt).getTime() : 0);
+}
+
 module.exports = {
+  DEFAULT_SERVICE_TIMES,
   calculateActualWaitTime,
   calculateEstimatedWaitTime,
+  compareCallOrder,
   evaluateWaitDelay,
   getPriorityTier,
+  isInLine,
 };

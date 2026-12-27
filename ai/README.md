@@ -25,7 +25,7 @@ pip install -r requirements.txt
 
 ```text
 peak_hour_prediction/models/checkin_forecast_model.joblib
-process_input_data/models/clinic_room_router.joblib
+process_input_data/models/intake/intake_int8.onnx
 ```
 
 ## Chạy một service duy nhất

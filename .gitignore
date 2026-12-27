@@ -80,3 +80,16 @@ AGENTS.md
 CLAUDE.md
 GEMINI.md
 QODER.md
+.mcp.json
+.opencode.json
+.cursorrules
+.windsurfrules
+.agents/
+.github/code-review-graph.instruction.md
+
+# Personal CV generator
+scripts/generate_cv_pdf.py
+
+# Third-party datasets: re-download with `python -m data_hub.download` (licences forbid or discourage re-hosting)
+ai/data_hub/raw/
+ai/data_hub/processed/

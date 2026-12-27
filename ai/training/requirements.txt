@@ -1,0 +1,4 @@
+# Training only. The deployed service installs ../requirements.txt and nothing else.
+-r ../requirements.txt
+python-calamine==0.4.0
+pytest>=8.0,<9.0

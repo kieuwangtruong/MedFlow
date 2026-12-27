@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedFlow: báo cáo tiến độ 17/12/2026</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f8f8;--card:#fff;--ink:#17282b;--soft:#55686c;--line:#d9e2e3;--main:#0b6e75;--warn:#8a4b00;--warnbg:#fff4e2}
+@media (prefers-color-scheme:dark){:root{--bg:#10191b;--card:#18262a;--ink:#e4eeef;--soft:#9fb3b7;--line:#2c3f44;--main:#5cc4cb;--warn:#ffc67a;--warnbg:#33260f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:40px 20px 64px}
+h1{font-size:30px;line-height:1.25;margin:0 0 8px}
+h2{font-size:21px;margin:40px 0 10px}
+p,ul{margin:0 0 12px}ul{padding-left:22px}li{margin:5px 0}
+.soft{color:var(--soft)}
+.warn{background:var(--warnbg);border:1px solid var(--warn);border-radius:8px;padding:14px 18px;margin:22px 0}
+.warn strong{color:var(--warn)}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}th{font-size:14px;color:var(--soft)}
+.n{text-align:right;font-variant-numeric:tabular-nums}.best{font-weight:700;color:var(--main)}
+progress{width:100%;height:12px;accent-color:var(--main)}
+code{font-family:Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+</style>
+</head>
+<body><main>
+<h1>MedFlow: đã làm được những gì</h1>
+<p class="soft">Số liệu kiểm tra lúc 22:36 ngày 17/12/2026. Mọi thay đổi còn nằm trên máy, chưa commit và chưa deploy.</p>
+<p>Phần dọn dẹp, thu thập dữ liệu, thời gian chờ và phân luồng đã xong code và qua test. Mô hình đọc triệu chứng mới còn đang ở bước tạo dữ liệu huấn luyện, nên phía AI hiện vẫn chạy mô hình cũ và luật từ khóa.</p>
+
+<div class="warn"><strong>Chưa nên commit hay deploy lúc này.</strong> Dịch vụ AI còn từ chối (lỗi 422) khi bệnh nhân thiếu tuổi hoặc mô tả ngắn hơn 5 ký tự, trong khi backend mới cho phép cả hai. Tệp mô hình thời gian chờ cũng đang bị <code>.gitignore</code> bỏ qua.</div>
+
+<h2>Tình trạng từng phần</h2>
+<div class="scroll"><table>
+<tr><th>Phần việc</th><th>Tình trạng</th><th>Kết quả</th></tr>
+<tr><td>Dọn thư mục</td><td>Xong</td><td>466 còn 426 tệp được git theo dõi</td></tr>
+<tr><td>Dữ liệu Kaggle</td><td>Xong phần tải</td><td>7 bộ, 319 MB, đã đối chiếu giấy phép và mã băm</td></tr>
+<tr><td>Thời gian chờ</td><td>Xong code</td><td>Mô hình học từ 130.224 dòng dữ liệu bệnh viện thật</td></tr>
+<tr><td>Phân luồng</td><td>Xong code</td><td>Chọn phòng và thứ tự dịch vụ theo hàng chờ hiện tại</td></tr>
+<tr><td>Nhập tình trạng khám</td><td>Đang làm</td><td>Giao diện và backend xong, mô hình AI chưa huấn luyện xong</td></tr>
+</table></div>
+
+<h2>Thời gian chờ</h2>
+<p>Trước đây dịch vụ AI luôn trả lời 12 phút vì tệp mô hình chưa từng tồn tại. Bảng dưới là sai số trung bình tính bằng phút trên những ngày mô hình chưa thấy, càng thấp càng tốt.</p>
+<div class="scroll"><table>
+<tr><th>Cơ sở khám trong dữ liệu</th><th class="n">Mô hình mới</th><th class="n">Số người × thời gian mỗi lượt</th><th class="n">Luôn trả 12 phút (cũ)</th></tr>
+<tr><td>F1</td><td class="n best">4,16</td><td class="n">4,55</td><td class="n">9,42</td></tr>
+<tr><td>F2</td><td class="n best">9,43</td><td class="n">11,91</td><td class="n">12,26</td></tr>
+<tr><td>F3</td><td class="n best">11,69</td><td class="n">12,86</td><td class="n">14,17</td></tr>
+<tr><td>F4</td><td class="n best">4,11</td><td class="n">4,89</td><td class="n">6,99</td></tr>
+</table></div>
+<ul>
+<li>Hệ thống đưa ra mức chờ thường gặp và mức chờ cao. Khi AI không phản hồi, backend tự dùng công thức dự phòng.</li>
+<li>Đã bỏ các mức trần 25, 45 và 60 phút từng làm số chờ hiển thị thấp hơn thực tế.</li>
+<li>Với bệnh viện hoàn toàn mới, sai số cao hơn, nên cần hiệu chỉnh lại bằng dữ liệu tại chỗ.</li>
+</ul>
+
+<h2>Phân luồng và phân loại ưu tiên</h2>
+<ul>
+<li>Gợi ý phòng thật đang có bác sĩ trực, kèm thời gian chờ hiện tại. Ca cấp cứu được đưa tới phòng cấp cứu trước.</li>
+<li>Thứ tự dịch vụ được tính tối ưu theo hàng chờ. Cách cũ bỏ qua thời gian chờ.</li>
+<li>Luật an toàn ở backend hiểu câu phủ định và chữ không dấu. Luật này chỉ được nâng mức ưu tiên, không được hạ.</li>
+<li>Sửa lỗi người đến sau có thể nhận số nhỏ hơn người đang chờ.</li>
+<li>Gỡ 7 đường dẫn AI không cần đăng nhập. Lập lộ trình dịch vụ giờ phải đăng nhập.</li>
+<li>Biểu mẫu hỏi thêm tuổi, giới tính và thai kỳ, không còn số liệu giả.</li>
+</ul>
+
+<h2>Mô hình đọc triệu chứng</h2>
+<p>Mô hình cũ cùng luật từ khóa phía AI chỉ bắt được 1/40 câu nguy hiểm và chọn đúng khoa 48/82 câu. Bộ câu thử này do Claude soạn, chưa có bác sĩ duyệt.</p>
+<p>Câu huấn luyện đã tạo: 6.032/13.556 ca (khoảng 44%).</p>
+<progress value="6032" max="13556">44%</progress>
+<ul>
+<li><strong>Viết dữ liệu tiếng Việt:</strong> Gemma 4 12B, chạy trên Modal T4. Trong lần so sánh, bản này giữ đúng ý hơn Qwen3.5 4B và 9B.</li>
+<li><strong>Chạy thật trong sản phẩm:</strong> một mô hình nhỏ dạng encoder, vì gói Render miễn phí chỉ có 512 MB RAM. Đang so sánh multilingual-e5-small, ViHealthBERT và mmBERT-small.</li>
+<li><strong>Đã chạy thử:</strong> e5-small huấn luyện và xuất được tệp 32,5 MB. Chưa đo độ chính xác.</li>
+</ul>
+
+<h2>Kết quả kiểm tra</h2>
+<div class="scroll"><table>
+<tr><th>Phần</th><th>Kết quả</th></tr>
+<tr><td>Backend</td><td>68/68 test qua</td></tr>
+<tr><td>Dịch vụ AI</td><td>77/77 test qua, trong đó phần triệu chứng vẫn là mô hình cũ</td></tr>
+<tr><td>Frontend</td><td>6/6 test qua, kiểm tra kiểu, lint và build production đều qua</td></tr>
+<tr><td>Chạy thử toàn luồng với cơ sở dữ liệu</td><td>Chưa làm</td></tr>
+</table></div>
+
+<h2>Việc còn lại</h2>
+<ol>
+<li>Tạo xong câu huấn luyện, so sánh các mô hình và đo trên bộ kiểm tra riêng.</li>
+<li>Đưa mô hình mới vào dịch vụ AI, sửa lỗi 422, đo RAM và tốc độ.</li>
+<li>Cho phép git lưu tệp mô hình thời gian chờ.</li>
+<li>Chạy <code>npm run prisma:generate</code> và <code>npm run prisma:deploy</code> trong <code>backend</code>. Render tự chạy cả hai khi deploy.</li>
+<li>Chạy thử toàn luồng, cập nhật README và tài liệu kiến trúc.</li>
+<li>Nhờ người có chuyên môn y tế duyệt nhãn. Hệ thống chưa được kiểm chứng lâm sàng.</li>
+</ol>
+</main></body></html>

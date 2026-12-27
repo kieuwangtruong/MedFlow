@@ -1,117 +1,56 @@
-# Vietnamese Symptom Department Router
+# Đọc triệu chứng và gợi ý khoa tiếp nhận
 
-Module phân loại **khoa tiếp nhận** từ mô tả triệu chứng tiếng Việt bằng TF-IDF và Logistic Regression. Hệ thống không chẩn đoán bệnh.
+Dịch vụ đọc mô tả triệu chứng tiếng Việt rồi trả về ba thứ: khoa nên tiếp nhận, có dấu hiệu nguy hiểm hay không, và mức độ khẩn. Mọi quyết định đều do mô hình đưa ra, không dùng luật if-else. Hệ thống không chẩn đoán bệnh và chưa được kiểm chứng lâm sàng.
 
 ## Luồng xử lý
 
 ```text
-Bệnh nhân nhập triệu chứng
-          ↓
-Chuẩn hoá tiếng Việt + phiên bản không dấu
-          ↓
-Rule Engine kiểm tra dấu hiệu nguy hiểm
-          ↓
-Có red flag? ── Có → Cấp cứu + nhân viên xác nhận
-          │
-          Không
-          ↓
-TF-IDF word/character → Logistic Regression
-          ↓
-Top 2–3 khoa + xác suất
-          ↓
-Kiểm tra tuổi, giới tính, khoa đang hoạt động
-          ↓
-Confidence thấp → Nội tổng quát + human review
+Mô tả + tuổi, giới, thai kỳ, triệu chứng đã tick, thời gian khởi phát, mức đau
+        ↓  app/features.py: compose() (huấn luyện và chạy thật dùng chung một hàm)
+Một encoder ONNX int8 với 3 đầu ra: 13 khoa, 16 loại dấu hiệu nguy hiểm, mức khẩn
+        ↓  temperature và ngưỡng lưu trong models/intake/metadata.json
+Nguy hiểm ≥ ngưỡng      → Cấp cứu, nhân viên xác nhận
+Nguy hiểm ở vùng giữa   → giữ gợi ý khoa, gắn cờ cần nhân viên xác nhận
+Còn lại                 → top 3 khoa, lọc theo quy định ở data/departments.csv
+                          (dưới 16 tuổi: Nhi trước; người khai là nam không vào khoa Sản;
+                          chỉ các khoa đang có phòng mở). Độ tin cậy thấp → Nội tổng quát
 ```
 
-## Cấu trúc
+Backend vẫn giữ luật từ khóa trong `backend/src/modules/shared/red-flags.js` làm lưới an toàn, và luật này chỉ được nâng mức ưu tiên. Khi dịch vụ AI không trả lời, backend dùng luật đó để xử lý tạm.
 
-```text
-process_input_data/
-├── app/
-│   ├── config.py
-│   ├── main.py
-│   ├── model.py
-│   ├── preprocessing.py
-│   ├── red_flags.py
-│   ├── routing_service.py
-│   └── schemas.py
-├── data/
-├── models/
-│   ├── department_router.joblib
-│   └── model_metadata.json
-├── reports/evaluation.json
-├── tests/test_routing.py
-├── train.py
-├── requirements.txt
-└── .env.example
-```
+## Mô hình
 
-## Cài đặt
+- Mô hình nền là `intfloat/multilingual-e5-small` (giấy phép MIT), bộ từ vựng thu gọn còn khoảng 26 nghìn mục tiếng Việt. Tệp int8 nặng 32,5 MB. Mỗi câu mất khoảng 12 ms trên một luồng CPU. Cả dịch vụ AI dùng khoảng 285 MB RAM.
+- Dữ liệu huấn luyện là 40.598 câu tiếng Việt do Gemma 4 12B viết lại từ dữ kiện trong các bộ Kaggle có giấy phép (xem `ai/data_hub/README.md`) và kịch bản trong `ai/training/intake/`.
+- So sánh trên kiểm chéo: multilingual-e5-small, ViHealthBERT 4 lớp và baseline TF-IDF với hồi quy logistic. Mô hình và ngưỡng chỉ được chọn dựa trên kiểm chéo.
+
+Kết quả của bản int8 sẽ chạy thật (`reports/intake_evaluation.json`):
+
+| Bộ kiểm tra | Kết quả |
+|---|---|
+| Kịch bản giữ lại để test (2.050 câu) | Đúng khoa ngay lựa chọn đầu 73%, trong ba lựa chọn đầu 95%. Bắt được 89% ca nguy hiểm, cộng vùng cần xác nhận là 96%. Báo động nhầm 16% |
+| Mô tả bệnh giữ lại để test (1.382 câu) | Đúng khoa lựa chọn đầu 83%, trong ba lựa chọn đầu 96% |
+| Phân loại khẩn của 4.919 lượt khám cấp cứu ở Hàn Quốc (KTAS, không dùng để huấn luyện) | AUROC 0,81 |
+| ViMedical, 12.020 câu hỏi tiếng Việt (chỉ dùng để đo) | Đúng khoa lựa chọn đầu 56%, trong ba lựa chọn đầu 76% |
+| Bộ câu thử thách do nhóm viết (123 câu) | Bắt 37/40 câu nguy hiểm (40/40 nếu tính vùng cần xác nhận), báo nhầm 8/83, đúng khoa 69/83. Mô hình cũ: 1/40 và 48/82 |
+
+Bộ câu thử thách đã được xem nhiều lần trong lúc phát triển, nên chỉ có giá trị tham khảo.
+
+## Huấn luyện lại
+
+Chạy trong thư mục `ai/`, cần tài khoản Modal để dùng GPU:
 
 ```bash
-cd ai/process_input_data
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
+python -m data_hub.download --eval
+python -m training.intake.seeds
+modal run -m training.intake.generate_modal
+python -m training.intake.dataset
+modal run -m training.intake.train_modal
+python -m training.intake.evaluate     # chọn mô hình và ngưỡng, ghi models/intake/ và reports/
 ```
 
-## Train và đánh giá
+## Test
 
 ```bash
-python train.py
+python -m pytest process_input_data/tests
 ```
-
-Script sử dụng split có sẵn trong dataset:
-
-- Train: 700 mẫu.
-- Validation: 150 mẫu.
-- Test: 150 mẫu.
-- Model artifact cuối được fit trên train + validation và đánh giá một lần trên test.
-
-Metric được lưu trong `models/model_metadata.json` và `reports/evaluation.json`, gồm Top-1, Top-2, Top-3 accuracy, macro/weighted F1, log loss và metric red-flag.
-
-## Chạy API
-
-```bash
-uvicorn app.main:app --reload --port 8001
-```
-
-- Swagger: `http://127.0.0.1:8001/docs`
-- Health: `GET http://127.0.0.1:8001/api/v1/health`
-
-### Phân loại khoa
-
-```bash
-curl -X POST http://127.0.0.1:8001/api/v1/symptom-routing \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "symptom_text": "Tôi ho nhiều, khò khè và khó thở nhẹ ba ngày nay",
-    "age": 35,
-    "gender": "MALE",
-    "pregnancy_status": "NA",
-    "top_k": 3
-  }'
-```
-
-Response chứa:
-
-- `is_red_flag`: có dấu hiệu nguy hiểm hay không.
-- `priority` và `action`.
-- `recommendations`: Top 2–3 khoa và confidence.
-- `confidence_low` và `requires_human_review`.
-- Thông báo rõ đây không phải chẩn đoán.
-
-## Quy tắc an toàn
-
-- Red-flag được kiểm tra trước model.
-- Có red-flag: chỉ trả khoa Cấp cứu, priority `EMERGENCY` và bắt buộc human review.
-- Confidence dưới ngưỡng: ưu tiên Nội tổng quát và yêu cầu nhân viên xác nhận.
-- Bệnh nhân dưới 16 tuổi được ưu tiên Nhi khoa.
-- Kết quả được lọc theo tuổi, giới và danh sách khoa đang hoạt động.
-- Không tự động đưa ra chẩn đoán hoặc quyết định điều trị.
-
-## Giới hạn
-
-Dataset hiện tại là dữ liệu tổng hợp và chưa được bệnh viện/bác sĩ thẩm định. Metric cao trên test synthetic không đại diện cho hiệu quả lâm sàng thực tế. Trước khi triển khai cần dữ liệu thật đã ẩn danh, kiểm định ngoài mẫu, đánh giá bias và phê duyệt của chuyên gia y tế.

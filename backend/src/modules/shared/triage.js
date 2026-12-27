@@ -2,7 +2,12 @@
  * ESI 5-Level Triage & Clinical Urgency Engine for Healthcare HIS/EMR
  * Implements Emergency Severity Index (ESI Version 4 / American College of Emergency Physicians & ENA standard)
  * with robust Vital Signs mapping, Anti-Under-Triage, and Anti-Over-Triage safeguards.
+ *
+ * Three sources may raise the level and none of them may lower it: measured vital signs,
+ * the danger signs a person ticked or wrote, and the AI model's reading of the description.
  */
+
+const { findRedFlags } = require('./red-flags');
 
 const ESI_LEVELS = {
   P1: {
@@ -57,19 +62,6 @@ const ESI_LEVELS = {
   },
 };
 
-// High risk clinical red flag keywords in Vietnamese & Medical English
-const CRITICAL_RED_FLAGS = [
-  'ngừng tim', 'ngừng thở', 'hôn mê', 'sốc', 'mất ý thức', 'ngất', 'co giật',
-  'anaphylaxis', 'sốc phản vệ', 'cardiac arrest', 'respiratory arrest', 'unresponsive'
-];
-
-const HIGH_RISK_RED_FLAGS = [
-  'đau thắt ngực', 'đau ngực dữ dội', 'khó thở nặng', 'khó thở thanh quản',
-  'yếu nửa người', 'méo miệng', 'nói ngọng', 'tai biến', 'đột quỵ', 'nôn ra máu',
-  'ho ra máu sét đánh', 'chấn thương đầu nặng', 'vết thương thấu bụng', 'gãy xương hở',
-  'chest pain', 'acute stroke', 'hemoptysis', 'hematemesis'
-];
-
 /**
  * Parses and normalizes vital signs and assessment payload
  */
@@ -87,7 +79,8 @@ function normalizeVitals(input = {}) {
   const dangerSigns = Array.isArray(input.dangerSigns)
     ? input.dangerSigns
     : (Array.isArray(payload.dangerSigns) ? payload.dangerSigns : []);
-  const description = (input.description || payload.description || '').toLowerCase();
+  const description = String(input.description || payload.description || '');
+  const aiAssessment = input.aiAssessment?.isRedFlag ? input.aiAssessment : null;
   const expectedResources = Number(input.expectedResources ?? payload.expectedResources ?? 2);
 
   return {
@@ -100,8 +93,9 @@ function normalizeVitals(input = {}) {
     temp,
     gcs,
     avpu: ['A', 'V', 'P', 'U'].includes(avpu) ? avpu : 'A',
-    dangerSigns,
+    dangerSigns: dangerSigns.map((sign) => String(sign).trim()).filter(Boolean),
     description,
+    aiAssessment,
     expectedResources: Math.max(0, isNaN(expectedResources) ? 2 : expectedResources),
   };
 }
@@ -123,9 +117,11 @@ function classifyTriage(input = {}) {
     vitalSignTriggered: false,
   };
 
-  const dangerText = `${v.dangerSigns.join(' ')} ${v.description}`;
-  const hasCriticalRedFlag = CRITICAL_RED_FLAGS.some((flag) => dangerText.includes(flag));
-  const hasHighRiskRedFlag = HIGH_RISK_RED_FLAGS.some((flag) => dangerText.includes(flag));
+  const redFlags = findRedFlags([...v.dangerSigns, v.description].join('. '));
+  const criticalRedFlags = redFlags.filter((flag) => flag.level === 1);
+  const hasCriticalRedFlag = criticalRedFlags.length > 0;
+  // Every box on the form is a danger sign the hospital chose, so a tick is enough.
+  const hasHighRiskRedFlag = redFlags.length > 0 || v.dangerSigns.length > 0 || Boolean(v.aiAssessment);
 
   // --- STEP A: ESI Level 1 (Resuscitation / P1 Cấp cứu tối khẩn) ---
   // Criteria: Cardiac/respiratory arrest, severe hypoxemia, unresponsive, profound shock
@@ -145,7 +141,7 @@ function classifyTriage(input = {}) {
     if (v.avpu === 'U' || (v.gcs != null && v.gcs < 9)) rationales.push(`Hôn mê / Mất ý thức (AVPU: ${v.avpu}, GCS: ${v.gcs || '<9'})`);
     if (v.pulse != null && (v.pulse < 40 || v.pulse > 160)) rationales.push(`Rối loạn nhịp tim nguy kịch (${v.pulse} bpm)`);
     if (v.rr != null && (v.rr < 8 || v.rr > 40)) rationales.push(`Suy hô hấp cấp / Ngừng thở (Nhịp thở ${v.rr} lần/phút)`);
-    if (hasCriticalRedFlag) rationales.push('Phát hiện dấu hiệu đe dọa sinh mạng tối khẩn');
+    if (hasCriticalRedFlag) rationales.push(`Dấu hiệu đe dọa sinh mạng: ${criticalRedFlags.map((flag) => flag.label).join(', ')}`);
 
     // Anti-Under-Triage: Even if patient didn't complain of high pain, vitals triggered P1
     if (v.painLevel < 7) flags.underTriagePrevention = true;
@@ -166,7 +162,12 @@ function classifyTriage(input = {}) {
   const isP2Emergent = hasHighRiskRedFlag || isHighRiskVitals || isAlteredMental;
 
   if (isP2Emergent) {
-    if (hasHighRiskRedFlag) rationales.push('Dấu hiệu cảnh báo nguy cơ cao (đau ngực cấp / tai biến / xuất huyết)');
+    if (v.dangerSigns.length) rationales.push(`Người bệnh chọn dấu hiệu nguy cơ cao: ${v.dangerSigns.join(', ')}`);
+    if (redFlags.length) rationales.push(`Mô tả có dấu hiệu nguy cơ cao: ${redFlags.map((flag) => flag.label).join(', ')}`);
+    if (v.aiAssessment) {
+      const percent = Number.isFinite(v.aiAssessment.probability) ? ` (${Math.round(v.aiAssessment.probability * 100)}%)` : '';
+      rationales.push(`AI nghi ngờ dấu hiệu nguy cơ cao: ${v.aiAssessment.label || 'cần nhân viên y tế xem ngay'}${percent}`);
+    }
     if (isAlteredMental) rationales.push(`Rối loạn ý thức / Lơ mơ (AVPU: ${v.avpu}, GCS: ${v.gcs || '9-13'})`);
     if (isHighRiskVitals) {
       flags.vitalSignTriggered = true;
@@ -250,8 +251,22 @@ function buildResult(esiConfig, rationales, vitals, flags) {
   };
 }
 
+const URGENCY_RANK = {
+  NON_URGENT: 0,
+  NORMAL: 1,
+  URGENT: 2,
+  EMERGENCY: 3,
+};
+
+function moreUrgent(a, b) {
+  const rankA = URGENCY_RANK[a] ?? 1;
+  const rankB = URGENCY_RANK[b] ?? 1;
+  return rankA >= rankB ? a : b;
+}
+
 module.exports = {
   ESI_LEVELS,
   classifyTriage,
+  moreUrgent,
   normalizeVitals,
 };

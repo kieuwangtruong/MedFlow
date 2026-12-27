@@ -2,17 +2,30 @@ import { rooms, routingRecommendation } from '../mocks/data'
 import type { AIRecommendation, Priority, Room, SymptomReport } from '../types'
 import axiosClient, { mockDelay, USE_MOCK_API } from './axiosClient'
 
-interface SymptomRoutingResponse {
-  priority: string
+export type RoomOption = Room & {
+  department: string
+  room: string
+  confidence: number
+  estimatedWait: number
+  queueLength?: number
+  distance?: number
+  score?: number
+  [key: string]: unknown
+}
+
+export interface RoutingAnswer {
+  options: RoomOption[]
   message: string
-  is_red_flag: boolean
+  requiresHumanReview: boolean
+  isRedFlag: boolean
+}
+
+interface SymptomRoutingResponse {
+  priority: Priority
+  message: string
   requires_human_review: boolean
-  recommendations: {
-    department_code: string
-    department_name: string
-    clinic_room: string
-    confidence: number
-  }[]
+  triage: { priority: string; rationale: string }
+  options: RoomOption[]
 }
 
 export interface SymptomRoutingContext {
@@ -21,75 +34,52 @@ export interface SymptomRoutingContext {
   pregnancyStatus: 'YES' | 'NO' | 'NA' | 'UNKNOWN'
 }
 
-const toSymptomRoutingPayload = (symptoms: SymptomReport, context?: SymptomRoutingContext) => ({
-  symptom_text: [
-    symptoms.description,
-    symptoms.commonSymptoms.length ? `Triệu chứng phổ biến: ${symptoms.commonSymptoms.join(', ')}` : '',
-    symptoms.dangerSigns.length ? `Dấu hiệu nguy hiểm: ${symptoms.dangerSigns.join(', ')}` : '',
-    symptoms.onset ? `Khởi phát: ${symptoms.onset}` : '',
-    `Mức độ đau: ${symptoms.painLevel}/10`,
-  ].filter(Boolean).join('. '),
-  age: context?.age ?? 35,
-  gender: context?.gender ?? 'UNKNOWN',
-  pregnancy_status: context?.pregnancyStatus ?? 'NA',
-  top_k: 3,
-})
-
-const toPriority = (value: string): Priority => {
-  if (['EMERGENCY', 'URGENT', 'HIGH', 'NORMAL', 'LOW'].includes(value)) return value as Priority
-  return 'NORMAL'
-}
-
-const toAIRecommendation = (response: SymptomRoutingResponse): AIRecommendation => {
-  const topRecommendation = response.recommendations[0]
-  if (!topRecommendation) throw new Error('API không trả về phòng khám phù hợp')
-
+export const toAIRecommendation = (answer: RoutingAnswer, priority: Priority): AIRecommendation => {
+  const [best, ...alternatives] = answer.options
+  if (!best) throw new Error('Hiện chưa có phòng khám phù hợp đang mở. Vui lòng báo nhân viên tại quầy.')
   return {
-    department: topRecommendation.department_name,
-    room: topRecommendation.clinic_room,
-    floor: routingRecommendation.floor,
-    estimatedWait: routingRecommendation.estimatedWait,
-    waitingCount: routingRecommendation.waitingCount,
-    reason: response.message,
-    confidence: topRecommendation.confidence,
-    priority: toPriority(response.priority),
-    requiresHumanReview: response.requires_human_review,
-    isRedFlag: response.is_red_flag,
-    alternatives: response.recommendations.slice(1).map((item) => ({
-      department: item.department_name,
-      room: item.clinic_room,
-      confidence: item.confidence,
-    })),
+    ...best,
+    reason: answer.message,
+    priority,
+    requiresHumanReview: answer.requiresHumanReview,
+    isRedFlag: answer.isRedFlag,
+    alternatives,
   }
 }
 
 export const aiApi = {
-  symptomRouting: async (_visitId: string, symptoms: SymptomReport, context?: SymptomRoutingContext): Promise<AIRecommendation> => {
-    if (USE_MOCK_API) return mockDelay(routingRecommendation, 1200)
-
-    const response = await axiosClient.post<SymptomRoutingResponse>('/symptom-routing', toSymptomRoutingPayload(symptoms, context))
-    return toAIRecommendation(response.data)
-  },
   patientIntakeRouting: async (symptoms: SymptomReport, context: SymptomRoutingContext): Promise<AIRecommendation> => {
     if (USE_MOCK_API) return mockDelay(routingRecommendation, 1200)
 
-    const response = await axiosClient.post<SymptomRoutingResponse>('/symptom-routing', toSymptomRoutingPayload(symptoms, context))
-    if (!response.data.recommendations.length) throw new Error('Chưa tìm được phòng tiếp nhận phù hợp, cần nhân viên xác nhận')
-
-    return toAIRecommendation({
-      ...response.data,
-      message: response.data.requires_human_review
-        ? 'Đã chọn phương án phòng tiếp nhận phù hợp nhất; cần nhân viên xác nhận trước khi tạo lộ trình.'
-        : response.data.message,
+    const { data } = await axiosClient.post<SymptomRoutingResponse>('/symptom-routing', {
+      symptom_text: symptoms.description,
+      age: context.age,
+      gender: context.gender,
+      pregnancy_status: context.pregnancyStatus,
     })
+    const isRedFlag = data.priority === 'EMERGENCY'
+    const requiresHumanReview = isRedFlag || data.requires_human_review
+    return toAIRecommendation({
+      options: data.options,
+      isRedFlag,
+      requiresHumanReview,
+      message: isRedFlag
+        ? data.triage.rationale
+        : requiresHumanReview ? 'Mô hình chưa chắc chắn; cần nhân viên xác nhận phòng trước khi tạo lộ trình.' : data.message,
+    }, data.priority)
+  },
+  symptomRouting: async (symptoms: string | SymptomReport, context: SymptomRoutingContext = { age: 30, gender: 'UNKNOWN', pregnancyStatus: 'UNKNOWN' }): Promise<AIRecommendation> => {
+    const report: SymptomReport = typeof symptoms === 'string'
+      ? { description: symptoms, symptoms: [], duration: '', severity: 'MILD' } as unknown as SymptomReport
+      : symptoms
+    return aiApi.patientIntakeRouting(report, context)
   },
   fastestRoom: async (payload: { type?: string } & Record<string, unknown>): Promise<Room[]> => {
     if (USE_MOCK_API) {
       const serviceType = payload.type === 'Siêu âm' ? 'ABDOMINAL_ULTRASOUND' : 'XRAY'
-      return mockDelay(rooms.filter((room) => (
-        room.status === 'OPEN' && room.serviceTypes?.includes(serviceType)
-      )))
+      return mockDelay(rooms.filter((room) => (room as unknown as { serviceTypes?: string[] }).serviceTypes?.includes(serviceType) ?? true))
     }
-    return (await axiosClient.post<Room[]>('/ai/fastest-room', payload)).data
+    const { data } = await axiosClient.post<Room[]>('/routing/fastest-room', payload)
+    return data
   },
 }

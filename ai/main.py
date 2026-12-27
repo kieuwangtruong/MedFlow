@@ -23,6 +23,7 @@ from process_input_data.app.model import (
 from process_input_data.app.routing_service import RoutingService
 from process_input_data.app.schemas import RoutingRequest, RoutingResponse
 from wait_time_module.app.main import app as wait_time_app
+from wait_time_module.app.predict_router import router as wait_prediction_router
 from service_routing_optimization.router import router as routing_optimization_router
 
 
@@ -79,6 +80,7 @@ def health() -> dict:
 
 
 app.include_router(forecast_router)
+app.include_router(wait_prediction_router, tags=["Wait Time & Queue"])
 app.include_router(wait_time_app.router, tags=["Wait Time & Queue"])
 app.include_router(
     routing_optimization_router,

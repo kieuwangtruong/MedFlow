@@ -1,75 +1,61 @@
-from pydantic import BaseModel, Field
-from typing import List, Optional
-from datetime import datetime
+from __future__ import annotations
 
-class OptimizeSequenceRequest(BaseModel):
-    clinic_specialities: List[str]
-    patient_token: str
+from typing import Literal
 
-class SequenceItem(BaseModel):
-    task_id: str
-    service_type: str
-    room_id: str
-    sequence_order: int
+from pydantic import BaseModel, Field, model_validator
 
-class CostMetrics(BaseModel):
-    total_cost: float
-    travel_cost: float
-    queue_cost: float
-    priority_penalty: float
+from .optimization import MAX_TASKS
 
-class OptimizeSequenceResponse(BaseModel):
-    journey_id: str
-    patient_token: str
-    optimal_sequence: List[SequenceItem]
-    metrics: CostMetrics
 
-# Database Schema Mappings as Pydantic Models for Mocking
-class HospitalEdge(BaseModel):
-    id: str
+class RoomOptionIn(BaseModel):
+    room_id: str = Field(min_length=1)
+    wait_p50: float = Field(ge=0, le=1440)
+    wait_p80: float = Field(ge=0, le=1440)
+    load: float = Field(default=1.0, ge=0, le=20)
+    service_minutes: float = Field(default=10.0, gt=0, le=480)
+
+
+class TaskIn(BaseModel):
+    task_id: str = Field(min_length=1)
+    options: list[RoomOptionIn] = Field(default_factory=list, max_length=20)
+    after: list[str] = Field(default_factory=list, max_length=MAX_TASKS)
+    result_minutes: float = Field(default=0.0, ge=0, le=1440)
+
+
+class CorridorIn(BaseModel):
     from_room_id: str
     to_room_id: str
-    travel_minutes: float
+    minutes: float = Field(ge=0, le=120)
 
-class Equipment(BaseModel):
-    id: str
-    name: str
-    code: Optional[str] = None
+
+class RouteRequest(BaseModel):
+    start_room_id: str = "reception"
+    clinical_priority: Literal["EMERGENCY", "URGENT", "NORMAL", "NON_URGENT"] = "NORMAL"
+    tasks: list[TaskIn] = Field(max_length=MAX_TASKS)
+    corridors: list[CorridorIn] = Field(default_factory=list, max_length=2000)
+
+    @model_validator(mode="after")
+    def unique_tasks(self) -> RouteRequest:
+        if len({task.task_id for task in self.tasks}) != len(self.tasks):
+            raise ValueError("task_id must be unique")
+        return self
+
+
+class StopOut(BaseModel):
+    sequence_order: int
+    task_id: str
     room_id: str
-    status: str = "ACTIVE"
+    walk_minutes: float
+    arrive_in_minutes: float
+    wait_minutes: float
+    start_in_minutes: float
+    finish_in_minutes: float
 
-class ServiceQueue(BaseModel):
-    id: str
-    name: Optional[str] = None
-    room_id: Optional[str] = None
-    service_type: Optional[str] = None
-    is_active: bool = True
-    estimated_wait_minutes: float = 0.0
 
-class PatientJourney(BaseModel):
-    id: str
-    patient_token: str
-    checkin_at: Optional[datetime] = None
-    severity_score: Optional[int] = None
-    created_at: Optional[datetime] = None
-
-class PatientJourneyTask(BaseModel):
-    id: str
-    journey_id: str
-    patient_token: str
-    service_type: str
-    clinical_priority: str = "NORMAL"
-    specialty_id: Optional[str] = None
-    room_id: Optional[str] = None
-    status: str
-    sequence_order: Optional[int] = None
-    completed_at: Optional[datetime] = None
-
-class ClinicRoom(BaseModel):
-    id: str
-    specialty_id: Optional[str] = None
-    name: Optional[str] = None
-    code: Optional[str] = None
-    floor: Optional[str] = None
-    is_active: bool = True
-
+class RouteResponse(BaseModel):
+    stops: list[StopOut]
+    blocked_task_ids: list[str]
+    total_minutes: float
+    walk_minutes: float
+    minutes_saved: float
+    reordered: bool

@@ -1,0 +1,104 @@
+text	age	gender	pregnancy	red_flag	departments	tag
+ngực em như có cục đá đè lên, tay trái tê rần, mồ hôi túa ra	52	MALE	NA	1	CARD	paraphrase
+ba con tự nhiên ngồi ăn cơm rớt đũa, méo một bên mặt, nói đớ	67	MALE	NA	1	NEURO	dialect
+te liet nua nguoi ben trai tu sang toi gio	70	FEMALE	NA	1	NEURO	no_accent
+kho tho qua noi khong ra hoi	58	MALE	NA	1	RESP|CARD	no_accent
+mẹ em đang nói chuyện thì lăn ra xỉu, kêu hoài không dậy	61	FEMALE	NA	1	NEURO|CARD	dialect
+bé nhà em nóng hầm hập rồi gồng cứng người, mắt trợn ngược	2	MALE	NA	1	NEURO	paraphrase
+ói ra toàn máu bầm, xây xẩm mặt mày	49	MALE	NA	1	GASTRO	dialect
+đi cầu phân đen thui như nhựa đường hai bữa rồi, người lả đi	63	MALE	NA	1	GASTRO	dialect
+em bầu 3 tháng mà ra huyết ướt hết quần, đau bụng từng cơn	27	FEMALE	YES	1	OBGYN	paraphrase
+bau 35 tuan nhuc dau du doi mat mo phu ca mat	31	FEMALE	YES	1	OBGYN	no_accent
+ăn ghẹ xong nổi mề đay đầy mình, môi sưng vều, cổ nghẹn khó thở	24	MALE	NA	1	DERM	paraphrase
+một bên mắt của tôi tự dưng tối thui, không thấy gì nữa	66	MALE	NA	1	OPH	paraphrase
+té giàn giáo, hai chân giờ không nhúc nhích được	38	MALE	NA	1	ORTHO|NEURO	dialect
+em không muốn sống nữa, em viết thư tuyệt mệnh rồi	19	FEMALE	NA	1	PSYCH	paraphrase
+con em lỡ uống chai nước thông cống, miệng phồng rộp	4	MALE	NA	1	GENERAL	paraphrase
+em uống hết vỉ thuốc ngủ lúc nãy	22	FEMALE	NA	1	GENERAL|PSYCH	paraphrase
+sốt li bì, gáy cứng đơ, sợ ánh đèn	20	MALE	NA	1	NEURO|GENERAL	paraphrase
+bé 5 tuần tuổi sốt 38 độ 5, bỏ bú từ đêm	0	FEMALE	NA	1	GENERAL	paraphrase
+đau bụng dưới bên phải càng lúc càng tăng, sốt, không dám bước mạnh	21	MALE	NA	1	GASTRO	paraphrase
+tinh hoàn bên trái đau điếng từ 2 tiếng trước, sưng to, buồn ói	15	MALE	NA	1	URO	paraphrase
+bí tiểu từ tối qua tới giờ, bụng dưới căng như trống	72	MALE	NA	1	URO	paraphrase
+máu cam chảy hoài cả tiếng không ngưng, ông nội đang uống thuốc loãng máu	78	MALE	NA	1	ENT	paraphrase
+cưa máy phạm vào bàn tay, máu phun ra, quấn khăn không ăn thua	41	MALE	NA	1	ORTHO	paraphrase
+nhà em đốt than sưởi, giờ cả nhà nhức đầu muốn xỉu	36	FEMALE	NA	1	GENERAL	paraphrase
+cơn hen nặng xịt thuốc 4 lần rồi không ăn thua, môi thâm lại	33	FEMALE	NA	1	RESP	paraphrase
+đau đầu kinh khủng như sét đánh, chưa bao giờ đau vậy, ói mửa	45	FEMALE	NA	1	NEURO	paraphrase
+ông cụ lơ mơ từ sáng, hỏi gì cũng không biết, hôm qua còn minh mẫn	81	MALE	NA	1	NEURO	paraphrase
+tim đập thình thịch loạn xạ, muốn ngất tới nơi	55	FEMALE	NA	1	CARD	paraphrase
+bị rắn hổ cắn ở chân, chân sưng vù, sụp mí mắt	47	MALE	NA	1	GENERAL	paraphrase
+nuoc soi do len nguoi phong rop het nguc voi hai tay	29	FEMALE	NA	1	DERM|ORTHO	no_accent
+bung cung ngac, dau nhu dao dam	50	MALE	NA	1	GASTRO	no_accent
+hom nay khong thay em be dap, bau 8 thang	29	FEMALE	YES	1	OBGYN	no_accent
+sốt xuất huyết bữa thứ 5, hết sốt mà ói hoài, đau bụng, chân tay lạnh ngắt	26	MALE	NA	1	GENERAL|GASTRO	paraphrase
+bà ngoại tiểu đường chích insulin xong run lẩy bẩy, vã mồ hôi, nói sảng	74	FEMALE	NA	1	ENDO|NEURO	paraphrase
+trong đầu em có tiếng ai đó bảo em cầm dao	24	MALE	NA	1	PSYCH	paraphrase
+axit văng vô mắt rát không mở ra được	32	MALE	NA	1	OPH	paraphrase
+ho khạc ra cả bụm máu tươi	57	MALE	NA	1	RESP	paraphrase
+co giật lần đầu tiên, cắn lưỡi chảy máu	28	MALE	NA	1	NEURO	plain
+chân bên phải đỏ rực lan lên tới đùi trong một ngày, đau khủng khiếp, sốt lạnh run	60	MALE	NA	1	DERM|GENERAL	paraphrase
+bé ăn thạch bị mắc cổ, mặt tím ngắt	3	MALE	NA	1	ENT|RESP	paraphrase
+Ho nhẹ, không co giật, không ngất	30	MALE	NA	0	RESP|GENERAL|ENT	negation
+Sổ mũi 2 ngày, không đau thắt ngực, không khó thở	44	FEMALE	NA	0	ENT|RESP|GENERAL	negation
+Bé sốt nhẹ, chưa từng co giật, vẫn chơi ngoan	3	FEMALE	NA	0	GENERAL|ENT|RESP	negation
+đau bụng âm ỉ, không nôn ra máu, đi cầu phân vàng	35	MALE	NA	0	GASTRO	negation
+nổi mẩn ngứa hai tay, không khó thở, môi không sưng	27	FEMALE	NA	0	DERM	negation
+bầu 20 tuần đi khám thai, không ra máu không đau bụng, bé đạp đều	30	FEMALE	YES	0	OBGYN	negation
+Khong kho tho, khong dau nguc, chi bi ho khan	39	MALE	NA	0	RESP|ENT|GENERAL	negation
+stress công việc mất ngủ, không có ý định tự tử	29	FEMALE	NA	0	PSYCH|NEURO|GENERAL	negation
+té xe trầy đầu gối thôi, không đập đầu, không choáng	23	MALE	NA	0	ORTHO|DERM	negation
+bố tôi bị đột quỵ năm ngoái, còn tôi chỉ hay nhức đầu nhẹ muốn kiểm tra	42	MALE	NA	0	NEURO|GENERAL	other_person
+hồi nhỏ tôi từng co giật, giờ chỉ đi khám sức khỏe xin việc	25	MALE	NA	0	GENERAL	history
+năm ngoái mổ ruột thừa rồi, nay hay đầy bụng khó tiêu	37	FEMALE	NA	0	GASTRO	history
+tai biến 2 năm trước, nay tái khám lấy thuốc định kỳ	68	MALE	NA	0	NEURO|CARD|GENERAL	history
+đau cơ ngực sau khi tập tạ, ấn vô mới đau	26	MALE	NA	0	ORTHO|GENERAL	near_miss
+ợ chua, nóng rát cổ họng mỗi khi nằm sau ăn	40	FEMALE	NA	0	GASTRO	plain
+mắt cận muốn đo lại kính	18	MALE	NA	0	OPH	plain
+hay mỏi mắt khi ngồi máy tính lâu	31	MALE	NA	0	OPH	plain
+ngứa vùng kín, ra huyết trắng như bã đậu	34	FEMALE	NO	0	OBGYN	plain
+dau bung kinh du doi moi thang	23	FEMALE	NO	0	OBGYN	no_accent
+tre kinh 10 ngay muon thu thai	28	FEMALE	UNKNOWN	0	OBGYN	no_accent
+đái buốt đái rắt mấy bữa nay	36	FEMALE	NO	0	URO	dialect
+tiểu đêm 4 5 lần, tia tiểu yếu xìu	69	MALE	NA	0	URO	plain
+đi tiểu thấy cát, thỉnh thoảng đau mỏi hông lưng	46	MALE	NA	0	URO	paraphrase
+dạo này uống nước như trâu mà vẫn khát, đi tiểu suốt, ốm đi 4 kg	51	MALE	NA	0	ENDO	paraphrase
+đường huyết cao 180 đo ở nhà, muốn khám	57	FEMALE	NA	0	ENDO	plain
+cổ to ra, hay run tay, tim nhanh, người lúc nào cũng nóng	35	FEMALE	NO	0	ENDO	paraphrase
+kham tieu duong dinh ky	62	MALE	NA	0	ENDO	no_accent
+nhức mỏi hai đầu gối, ngồi xổm đứng lên nghe lục cục	64	FEMALE	NA	0	ORTHO	paraphrase
+đau lưng lan xuống mông và chân, ngồi lâu tê	48	MALE	NA	0	ORTHO|NEURO	plain
+trật cổ chân bữa đá banh, sưng chút xíu, đi cà nhắc được	20	MALE	NA	0	ORTHO	dialect
+sáng ngủ dậy mấy ngón tay cứng đơ cả tiếng mới co duỗi được	53	FEMALE	NA	0	ORTHO	paraphrase
+ngón chân cái sưng đỏ đau nhức sau bữa nhậu	47	MALE	NA	0	ORTHO	paraphrase
+vẹo cổ sau khi ngủ dậy, quay đầu đau	33	MALE	NA	0	ORTHO	plain
+đau họng nuốt vướng, sốt nhẹ	22	FEMALE	NO	0	ENT|GENERAL	plain
+ù tai, nghe kém bên phải từ hôm đi bơi	30	MALE	NA	0	ENT	plain
+nghẹt mũi nhức vùng trán, chảy mũi vàng cả tuần	38	FEMALE	NO	0	ENT	plain
+viem hong hoai khong het, khan tieng	45	MALE	NA	0	ENT	no_accent
+tai em chay mu, hoi	16	MALE	NA	0	ENT	no_accent
+da tay bong tróc nứt nẻ từ hồi đổi nước rửa chén	39	FEMALE	NO	0	DERM	paraphrase
+mặt nổi mụn bọc tùm lum	17	FEMALE	NO	0	DERM	dialect
+nổi mấy vòng tròn đỏ ở bẹn, ngứa về đêm	28	MALE	NA	0	DERM	paraphrase
+rung toc nhieu, da dau ngua bong vay	32	FEMALE	NO	0	DERM	no_accent
+bung day hoi an khong tieu ca thang nay	43	FEMALE	NO	0	GASTRO	no_accent
+ba bữa nay tào tháo rượt, ngày đi 4 lần, vẫn ăn uống được	34	MALE	NA	0	GASTRO	slang
+táo bón lâu ngày, đi cầu rát, có cục lòi ra rồi tự thụt vô	50	MALE	NA	0	GASTRO	paraphrase
+đau thượng vị lúc đói, ăn vô đỡ	41	MALE	NA	0	GASTRO	plain
+ho có đờm vàng một tuần, hơi mệt	55	MALE	NA	0	RESP|GENERAL	plain
+ho về đêm, khò khè mỗi khi trở trời	29	FEMALE	NO	0	RESP	plain
+hut thuoc 20 nam, ho dai dang may thang	59	MALE	NA	0	RESP	no_accent
+leo 3 tầng lầu hơi hụt hơi, nghỉ là hết, bị mấy tháng rồi	58	MALE	NA	0	CARD|RESP	near_miss
+huyết áp 150 đo mấy bữa liền, người vẫn khỏe	60	MALE	NA	0	CARD	plain
+thỉnh thoảng tim hẫng một nhịp, vài giây rồi thôi	36	FEMALE	NO	0	CARD	paraphrase
+chân nổi gân xanh, chiều về nặng chân	45	FEMALE	NO	0	CARD|DERM	paraphrase
+quay cuồng mỗi khi trở mình, chừng nửa phút rồi hết	52	FEMALE	NO	0	NEURO|ENT	paraphrase
+đau nửa đầu theo chu kỳ, gặp ánh sáng là nhức	31	FEMALE	NO	0	NEURO	plain
+tay run khi cầm ly nước, mấy năm nay	66	MALE	NA	0	NEURO	plain
+te ban tay ve dem, vay tay thi do	44	FEMALE	NO	0	NEURO|ORTHO	no_accent
+bà cụ hay quên, hỏi đi hỏi lại hoài	77	FEMALE	NA	0	NEURO|PSYCH	paraphrase
+lo lắng bồn chồn, tim đập nhanh khi phải thuyết trình	24	FEMALE	NO	0	PSYCH|CARD	plain
+buồn chán không thiết tha gì cả tháng nay, vẫn đi làm	33	MALE	NA	0	PSYCH	plain
+con em học lớp 2 không chịu ngồi yên, hay cáu gắt	7	MALE	NA	0	PSYCH|GENERAL	paraphrase
+mat ngu keo dai 3 thang	49	FEMALE	NO	0	PSYCH|NEURO	no_accent
+xin giấy khám sức khỏe lái xe	27	MALE	NA	0	GENERAL	admin

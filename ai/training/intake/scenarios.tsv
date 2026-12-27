@@ -1,0 +1,144 @@
+category	red_flag	department	who	facts
+ACUTE_CHEST_PAIN	1	CARD	adult	đau giữa ngực như bị đè nặng, lan ra tay trái, vã mồ hôi, mới bị 30 phút
+ACUTE_CHEST_PAIN	1	CARD	adult	tức ngực kèm khó thở, đau tăng khi gắng sức, nghỉ cũng không đỡ
+ACUTE_CHEST_PAIN	1	CARD	older	nặng ngực lan lên hàm, buồn nôn, người lạnh toát, từ sáng nay
+ACUTE_CHEST_PAIN	1	CARD	adult	đau ngực đột ngột dữ dội như xé ra sau lưng, chóng mặt
+ACUTE_CHEST_PAIN	1	CARD	older	đau thượng vị lan lên ngực, mệt lả, toát mồ hôi, có bệnh tiểu đường và cao huyết áp
+ACUTE_CHEST_PAIN	1	RESP	adult	đau nhói một bên ngực đột ngột, khó thở, một chân sưng đau mấy hôm nay sau chuyến xe dài
+ACUTE_CHEST_PAIN	1	CARD	adult	tim đập rất nhanh và loạn, choáng váng sắp ngất, tức ngực
+ACUTE_CHEST_PAIN	0	ORTHO	adult	đau thành ngực khi ấn vào hoặc khi xoay người, sau khi bê đồ nặng, không khó thở, không vã mồ hôi
+ACUTE_CHEST_PAIN	0	GASTRO	adult	nóng rát sau xương ức sau khi ăn no và khi nằm, ợ chua nhiều tháng, không khó thở
+ACUTE_CHEST_PAIN	0	CARD	older	tái khám tim mạch định kỳ, hiện không đau ngực, không khó thở, xin thuốc uống tiếp
+ACUTE_CHEST_PAIN	0	CARD	adult	thỉnh thoảng hồi hộp tim đập nhanh vài giây rồi hết, đã mấy tháng, không đau ngực, không ngất
+ACUTE_CHEST_PAIN	0	RESP	adult	ho nhiều nên đau ngực nhẹ mỗi khi ho, đã 5 ngày, không khó thở
+SUDDEN_NEURO_DEFICIT	1	NEURO	older	đột ngột yếu nửa người bên phải, nói ngọng, cách đây 1 tiếng
+SUDDEN_NEURO_DEFICIT	1	NEURO	older	miệng bị méo một bên, tay trái không nhấc lên được, vừa xảy ra sáng nay
+SUDDEN_NEURO_DEFICIT	1	NEURO	adult	tự nhiên không nói được thành câu, người khác nói cũng không hiểu
+SUDDEN_NEURO_DEFICIT	1	NEURO	adult	đau đầu dữ dội chưa từng có, đến trong vài giây, buồn nôn, cứng gáy
+SUDDEN_NEURO_DEFICIT	1	NEURO	older	tê và yếu một bên tay chân khoảng 20 phút rồi hết, giờ lại bị lại
+SUDDEN_NEURO_DEFICIT	1	NEURO	older	đang đi thì loạng choạng, nhìn một thành hai, nuốt sặc, từ trưa nay
+SUDDEN_NEURO_DEFICIT	1	ORTHO	adult	đau lưng dữ dội rồi hai chân yếu dần, tê vùng ngồi, bí tiểu từ hôm qua
+SUDDEN_NEURO_DEFICIT	0	NEURO	adult	tê đầu ngón tay về đêm nhiều tháng nay, lắc tay thì đỡ, tay vẫn khỏe
+SUDDEN_NEURO_DEFICIT	0	NEURO	adult	đau nửa đầu quen thuộc, mỗi tháng vài lần, uống thuốc thì đỡ, không yếu tay chân
+SUDDEN_NEURO_DEFICIT	0	NEURO	older	đã bị đột quỵ 3 năm trước, nay tái khám lấy thuốc, không có gì mới
+SUDDEN_NEURO_DEFICIT	0	NEURO	older	chóng mặt khi đổi tư thế, quay vài giây rồi hết, đã mấy tuần, nói và đi lại bình thường
+SUDDEN_NEURO_DEFICIT	0	ORTHO	adult	đau lưng lan xuống một chân 2 tuần nay, chân vẫn khỏe, tiểu tiện bình thường
+LOSS_OF_CONSCIOUSNESS	1	CARD	adult	đang đứng thì ngất xỉu, bất tỉnh vài phút, giờ vẫn choáng
+LOSS_OF_CONSCIOUSNESS	1	NEURO	older	gọi không trả lời, lơ mơ, đánh thức rất khó
+LOSS_OF_CONSCIOUSNESS	1	NEURO	older	từ sáng lú lẫn, không nhận ra người nhà, hôm qua vẫn tỉnh táo
+LOSS_OF_CONSCIOUSNESS	1	ENDO	older	bệnh tiểu đường, tiêm thuốc xong vã mồ hôi, run, nói lảm nhảm rồi lịm đi
+LOSS_OF_CONSCIOUSNESS	1	CARD	adult	ngất khi đang chạy thể dục, không có dấu hiệu báo trước
+LOSS_OF_CONSCIOUSNESS	1	ENDO	adult	bệnh tiểu đường, nôn nhiều, thở nhanh sâu, hơi thở mùi lạ, người lừ đừ
+LOSS_OF_CONSCIOUSNESS	0	GENERAL	adult	hơi choáng khi đứng dậy nhanh, chưa bao giờ ngất, mấy tuần nay
+LOSS_OF_CONSCIOUSNESS	0	GENERAL	adult	mệt mỏi buồn ngủ cả ngày do thức khuya nhiều, vẫn tỉnh táo làm việc
+LOSS_OF_CONSCIOUSNESS	0	CARD	adult	có một lần ngất lúc lấy máu cách đây 2 năm, từ đó đến giờ không bị lại, đi khám sức khỏe
+LOSS_OF_CONSCIOUSNESS	0	NEURO	older	hay quên đồ vật đã hơn một năm nay, vẫn tự sinh hoạt được
+SEIZURE_ACTIVE	1	NEURO	child	đang sốt cao thì co giật toàn thân, mắt trợn, vừa hết cách đây 10 phút
+SEIZURE_ACTIVE	1	NEURO	adult	lên cơn giật tay chân, sùi bọt mép, hết cơn vẫn lơ mơ
+SEIZURE_ACTIVE	1	NEURO	adult	giật liên tục hơn 5 phút chưa dứt
+SEIZURE_ACTIVE	1	NEURO	adult	lần đầu tiên bị co giật, cắn vào lưỡi, tiểu ra quần
+SEIZURE_ACTIVE	0	NEURO	adult	có bệnh động kinh uống thuốc đều, hơn một năm không lên cơn, đến lấy thuốc
+SEIZURE_ACTIVE	0	NEURO	adult	mi mắt giật giật nhẹ mấy hôm nay, không co giật, vẫn tỉnh
+SEIZURE_ACTIVE	0	ORTHO	older	hay bị chuột rút bắp chân ban đêm, vài phút thì hết
+SEIZURE_ACTIVE	0	GENERAL	child	sốt nhẹ 37,8 độ, chơi bình thường, chưa từng co giật
+SEVERE_BLEEDING	1	ORTHO	adult	đứt tay sâu do máy cắt, máu chảy liên tục, ép 15 phút không cầm
+SEVERE_BLEEDING	1	ENT	older	chảy máu mũi hơn 30 phút không cầm, đang uống thuốc chống đông
+SEVERE_BLEEDING	1	RESP	adult	ho ra máu tươi nhiều, gần nửa chén
+SEVERE_BLEEDING	1	OBGYN	woman	ra máu âm đạo ồ ạt, thay băng mỗi giờ, hoa mắt, không mang thai
+SEVERE_BLEEDING	1	GENERAL	adult	máu chảy nhiều ở vết mổ mới, ướt hết băng gạc, choáng
+SEVERE_BLEEDING	0	ORTHO	adult	đứt tay nhẹ khi nấu ăn, đã cầm máu, xin khâu hoặc thay băng
+SEVERE_BLEEDING	0	ENT	child	thỉnh thoảng chảy máu mũi ít khi trời hanh, bóp mũi vài phút là hết
+SEVERE_BLEEDING	0	OBGYN	woman	kinh nguyệt ra nhiều hơn mọi khi, kéo dài 8 ngày, không chóng mặt
+SEVERE_BLEEDING	0	GENERAL	adult	chảy máu chân răng khi đánh răng
+GI_BLEEDING	1	GASTRO	adult	nôn ra máu đỏ lẫn cục, chóng mặt
+GI_BLEEDING	1	GASTRO	older	đi ngoài phân đen như bã cà phê, mùi khắm, mệt lả, 2 ngày nay
+GI_BLEEDING	1	GASTRO	adult	đi cầu ra rất nhiều máu đỏ tươi, vã mồ hôi, tim đập nhanh
+GI_BLEEDING	1	GASTRO	adult	có xơ gan, vừa ói ra máu, bụng trướng
+GI_BLEEDING	0	GASTRO	adult	đi cầu táo bón, thỉnh thoảng dính chút máu tươi trên giấy, nhiều tháng nay
+GI_BLEEDING	0	GASTRO	adult	phân sẫm màu từ khi uống viên sắt, người khỏe bình thường
+GI_BLEEDING	0	GASTRO	adult	đau rát vùng trên rốn khi đói, ợ hơi, không nôn ra máu, phân vàng bình thường
+SEVERE_BREATHING_DIFFICULTY	1	RESP	adult	khó thở nhiều, nói không hết câu, phải ngồi mới thở được
+SEVERE_BREATHING_DIFFICULTY	1	RESP	adult	lên cơn hen, xịt thuốc nhiều lần không đỡ, môi tím
+SEVERE_BREATHING_DIFFICULTY	1	RESP	child	thở rất nhanh, rút lõm lồng ngực, bỏ bú
+SEVERE_BREATHING_DIFFICULTY	1	ENT	child	đang ăn thì sặc, ho sặc sụa, thở rít, mặt tím
+SEVERE_BREATHING_DIFFICULTY	1	CARD	older	đêm qua đang nằm thì ngộp thở phải bật dậy, chân phù, thở khò khè
+SEVERE_BREATHING_DIFFICULTY	1	RESP	older	bệnh phổi lâu năm, hai hôm nay thở mệt hơn hẳn, đi vài bước là hụt hơi, lơ mơ
+SEVERE_BREATHING_DIFFICULTY	0	RESP	adult	hơi hụt hơi khi leo cầu thang, đã vài tháng, ngồi nghỉ là hết
+SEVERE_BREATHING_DIFFICULTY	0	ENT	adult	nghẹt mũi nên thở khó chịu bằng mũi, thở miệng bình thường, 3 ngày
+SEVERE_BREATHING_DIFFICULTY	0	RESP	adult	hen nhẹ đang ổn định, đến tái khám xin thuốc xịt, hiện không khó thở
+SEVERE_BREATHING_DIFFICULTY	0	RESP	adult	ho có đờm, không khó thở, không sốt, 4 ngày
+ANAPHYLAXIS_SIGNS	1	DERM	adult	ăn tôm xong nổi mẩn khắp người, sưng môi, khó thở, cách đây 20 phút
+ANAPHYLAXIS_SIGNS	1	DERM	adult	bị ong đốt, mặt sưng phù, khàn tiếng, choáng váng
+ANAPHYLAXIS_SIGNS	1	DERM	adult	vừa uống thuốc kháng sinh thì ngứa toàn thân, tức ngực, khò khè
+ANAPHYLAXIS_SIGNS	1	DERM	child	ăn đậu phộng xong lưỡi sưng, nôn ói, thở rít
+ANAPHYLAXIS_SIGNS	0	DERM	adult	nổi mề đay ngứa ở tay chân sau khi ăn hải sản hôm qua, không khó thở, không sưng môi
+ANAPHYLAXIS_SIGNS	0	DERM	adult	muỗi đốt sưng đỏ và ngứa tại chỗ
+ANAPHYLAXIS_SIGNS	0	ENT	adult	hắt hơi, ngứa mũi, chảy nước mũi trong mỗi sáng, dị ứng thời tiết lâu năm
+ACUTE_VISION_LOSS	1	OPH	older	một mắt đột nhiên tối sầm không nhìn thấy gì, từ sáng nay, không đau
+ACUTE_VISION_LOSS	1	OPH	older	đau nhức mắt dữ dội, nhìn mờ nhanh, thấy quầng sáng, buồn nôn
+ACUTE_VISION_LOSS	1	OPH	adult	thấy chớp sáng và như có màn đen che một góc mắt từ hôm qua
+ACUTE_VISION_LOSS	1	OPH	adult	hóa chất bắn vào mắt, rát buốt, không mở được mắt
+ACUTE_VISION_LOSS	1	OPH	adult	mảnh kim loại văng vào mắt, chảy nước mắt có máu, nhìn mờ hẳn
+ACUTE_VISION_LOSS	0	OPH	adult	nhìn xa mờ dần mấy tháng nay, muốn đo kính
+ACUTE_VISION_LOSS	0	OPH	older	mắt mờ từ từ cả năm nay như có sương
+ACUTE_VISION_LOSS	0	OPH	adult	mắt đỏ, ngứa, ra ghèn 2 ngày, nhìn vẫn rõ
+ACUTE_VISION_LOSS	0	OPH	adult	mỏi mắt, khô mắt khi nhìn máy tính lâu
+PREGNANCY_HEAVY_BLEEDING	1	OBGYN	pregnant	thai 10 tuần, ra máu đỏ nhiều, đau quặn bụng dưới
+PREGNANCY_HEAVY_BL
+ACUTE_CHEST_PAIN	1	CARD	older	đã đặt stent, đau ngực trái khi đang nghỉ, kéo dài hơn 20 phút, ngậm thuốc không đỡ
+ACUTE_CHEST_PAIN	1	CARD	adult	tức ngực từng cơn lan ra vai trái, hôm nay đã 4 cơn, cơn sau dài hơn cơn trước
+ACUTE_CHEST_PAIN	0	CARD	teen	nhói ngực trái vài giây khi hít sâu, thỉnh thoảng bị, giữa các lần hoàn toàn bình thường
+ACUTE_CHEST_PAIN	0	CARD	older	đặt stent 2 năm trước, nay khỏe, đến tái khám theo hẹn
+ACUTE_CHEST_PAIN	0	CARD	adult	mẹ bị cao huyết áp, bản thân không triệu chứng, muốn kiểm tra huyết áp
+SUDDEN_NEURO_DEFICIT	1	NEURO	older	tay phải cầm đồ cứ rơi, chân phải kéo lê, bắt đầu từ trưa
+SUDDEN_NEURO_DEFICIT	1	NEURO	older	nửa mặt xệ xuống, chảy nước miếng một bên, nói khó nghe, vừa mới bị
+SUDDEN_NEURO_DEFICIT	1	NEURO	adult	mất thăng bằng đột ngột, nôn nhiều, đau đầu sau gáy dữ dội
+SUDDEN_NEURO_DEFICIT	0	GENERAL	adult	đọc trên mạng về đột quỵ nên lo, bản thân không có triệu chứng gì, muốn tầm soát
+SUDDEN_NEURO_DEFICIT	0	GENERAL	adult	tê má sau khi nhổ răng hôm qua, đang bớt dần
+LOSS_OF_CONSCIOUSNESS	1	GENERAL	adult	làm ngoài nắng cả trưa, người nóng ran, da khô, lơ mơ, nói không rõ
+LOSS_OF_CONSCIOUSNESS	1	CARD	older	hôm nay ngất 2 lần khi đang ngồi
+LOSS_OF_CONSCIOUSNESS	0	PSYCH	adult	khó ngủ nên ban ngày lừ đừ, vẫn tỉnh táo, kéo dài 2 tháng
+SEIZURE_ACTIVE	1	NEURO	adult	co giật 3 cơn từ sáng, giữa các cơn không tỉnh hẳn
+SEIZURE_ACTIVE	1	NEURO	infant	trẻ 8 tháng đang sốt, hai tay giật đều, mắt đảo lên trên
+SEVERE_BLEEDING	1	ENT	teen	cắt amidan 5 ngày trước, nay khạc ra máu tươi liên tục
+SEVERE_BLEEDING	1	ORTHO	adult	dao chặt gần lìa ngón tay, máu chảy thành dòng
+SEVERE_BLEEDING	0	GENERAL	adult	vết khâu tuần trước đã khô, đến cắt chỉ
+SEVERE_BLEEDING	0	OBGYN	woman	ra ít máu hồng sau khi khám phụ khoa hôm qua, không mang thai, không đau
+GI_BLEEDING	1	GASTRO	older	uống thuốc đau khớp lâu ngày, nay đau bụng, đi ngoài phân đen lẫn máu cục
+GI_BLEEDING	1	GASTRO	adult	nôn ra nước nâu đen như bã cà phê nhiều lần, hoa mắt
+GI_BLEEDING	0	GASTRO	adult	nôn 2 lần sau khi đi xe đường dài, chất nôn là thức ăn, giờ đã đỡ
+SEVERE_BREATHING_DIFFICULTY	1	RESP	older	người tím tái, thở gấp, vã mồ hôi, không nằm xuống được
+SEVERE_BREATHING_DIFFICULTY	1	RESP	adult	hít phải khói cháy nhà, khàn tiếng, khó thở tăng dần
+SEVERE_BREATHING_DIFFICULTY	0	PSYCH	adult	mỗi lần lo lắng thì thấy khó thở và tê tay, thở chậm lại thì hết, bị nhiều lần rồi
+SEVERE_BREATHING_DIFFICULTY	0	RESP	child	khò khè nhẹ khi trời lạnh, xịt thuốc là đỡ ngay, vẫn chơi bình thường
+ANAPHYLAXIS_SIGNS	1	DERM	adult	tiêm thuốc xong 10 phút thì choáng, nổi ban khắp người, tay chân lạnh
+ANAPHYLAXIS_SIGNS	1	DERM	adult	ăn đồ biển xong cổ họng nghẹn lại, nuốt khó, nổi sẩn toàn thân
+ANAPHYLAXIS_SIGNS	0	DERM	adult	đổi kem dưỡng da, mặt đỏ và ngứa nhẹ từ hôm qua
+ACUTE_VISION_LOSS	1	OPH	older	mới xuất hiện nhiều đốm đen bay, chớp sáng, mất một phần vùng nhìn
+ACUTE_VISION_LOSS	1	OPH	adult	bị đấm vào mắt, mắt sưng bầm, nhìn không rõ
+ACUTE_VISION_LOSS	0	OPH	adult	nhìn mờ khi không đeo kính, đeo kính vào thì rõ
+ACUTE_VISION_LOSS	0	OPH	older	thỉnh thoảng thấy vài đốm nhỏ bay trước mắt đã nhiều năm, không thay đổi
+PREGNANCY_HEAVY_BLEEDING	1	OBGYN	pregnant	thai 37 tuần, bụng cứng như gỗ, đau dữ dội liên tục
+PREGNANCY_HEAVY_BLEEDING	1	OBGYN	woman	mới sinh 5 ngày, ra máu nhiều có cục, sốt, choáng
+PREGNANCY_HEAVY_BLEEDING	0	OBGYN	pregnant	thai 39 tuần, thỉnh thoảng gò nhẹ không đều, em bé đạp tốt, không ra nước
+SEVERE_TRAUMA	1	ORTHO	adult	bị điện giật ngã xuống, tay cháy sém, tim đập loạn
+SEVERE_TRAUMA	1	ORTHO	adult	ngã xe, cổ rất đau, tê cả hai tay
+SEVERE_TRAUMA	1	NEURO	child	té từ giường cao, đập đầu, nôn 4 lần, ngủ li bì
+SEVERE_TRAUMA	1	ORTHO	adult	bàn tay kẹt vào máy ép, dập nát
+SEVERE_TRAUMA	0	ORTHO	older	té ngã tuần trước, còn hơi đau mông, đi lại bình thường
+SEVERE_TRAUMA	0	ORTHO	adult	bầm tím bắp chân do va vào cạnh bàn, đi lại được
+SUICIDE_RISK	1	PSYCH	adult	mấy đêm không ngủ, la hét đập phá, nghĩ có người theo hại mình
+SUICIDE_RISK	1	PSYCH	older	nói sống làm gì nữa, cất sẵn dây thừng, người nhà phát hiện
+SUICIDE_RISK	0	PSYCH	woman	sau sinh 1 tháng, dễ khóc, mệt, vẫn chăm con tốt, không nghĩ làm hại ai
+POISONING_OVERDOSE	1	GASTRO	adult	ăn nấm hái trong rừng, nôn và tiêu chảy dữ dội, mấy người cùng ăn đều bị
+POISONING_OVERDOSE	1	GENERAL	child	nuốt viên pin cúc áo cách đây nửa tiếng
+POISONING_OVERDOSE	1	GENERAL	adult	uống rượu tự nấu hôm qua, nay nhìn mờ, đau đầu, lơ mơ
+POISONING_OVERDOSE	0	GENERAL	adult	bị chó nhà cắn trầy da, đã rửa sạch, muốn tiêm phòng dại
+SEVERE_INFECTION	1	GENERAL	adult	đang hóa trị, từ đêm qua sốt cao rét run
+SEVERE_INFECTION	1	NEURO	adult	vết thương bẩn một tuần trước, nay cứng hàm, khó nuốt, gồng người
+SEVERE_INFECTION	1	URO	older	tiểu buốt mấy hôm, nay sốt rét run, lơ mơ, tay chân lạnh
+SEVERE_INFECTION	0	GENERAL	adult	sốt 39 độ từ hôm qua, uống hạ sốt thì giảm, vẫn tỉnh táo, ăn uống được
+SEVERE_INFECTION	0	GENERAL	infant	bé ọc ít sữa sau bú, không sốt, vẫn lên cân đều
+ACUTE_SURGICAL_PAIN	1	GASTRO	adult	khối thoát vị bẹn không đẩy lên được, đau tăng, nôn
+ACUTE_SURGICAL_PAIN	1	GASTRO	infant	trẻ 8 tháng khóc thét từng cơn, nôn, đi ngoài phân nhầy lẫn máu
+ACUTE_SURGICAL_PAIN	0	GASTRO	adult	hôm kia đau bụng nhiều nhưng nay hết hẳn, ăn uống bình thường
